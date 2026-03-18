@@ -1,0 +1,59 @@
+{
+  "manifest_version": 2,
+  "name": "EduSo AI Solver",
+  "version": "1.2.0",
+  "description": "Giải bài tập tự động trên EduSo.vn sử dụng Gemini AI – Hỗ trợ cả điện thoại & máy tính",
+  "author": "EduSo AI Team",
+
+  "icons": {
+    "48":  "icons/icon48.png",
+    "96":  "icons/icon96.png",
+    "128": "icons/icon128.png"
+  },
+
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "*://*.eduso.vn/*",
+    "*://practise.eduso.vn/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.eduso.vn/*",
+        "*://practise.eduso.vn/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon48.png"
+    },
+    "default_title": "EduSo AI Solver"
+  },
+
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "eduso-ai-solver@addon.vn",
+      "strict_min_version": "68.0"
+    },
+    "gecko_android": {
+      "strict_min_version": "79.0"
+    }
+  }
+}
